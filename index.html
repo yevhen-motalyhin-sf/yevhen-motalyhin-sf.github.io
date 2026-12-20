@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0176d3">
+<title>Yevhen Motalyhin portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a senior Salesforce developer, built with the Salesforce Lightning Design System so it looks like a Lightning Experience record page. Visitors read a record header with a career path, key results, an AI development flow diagram, expandable project cases, certifications and skills, and can switch to a dark mode. Looks like a Salesforce Lightning app with global header, navigation bar, SLDS cards, path, accordion and utility bar.">
+<meta name="description" content="Yevhen Motalyhin, Senior Salesforce Developer: Apex, LWC, integrations, AppExchange, AI-assisted development, Agentforce Specialist.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@salesforce-ux/design-system@2.264.3/assets/styles/salesforce-lightning-design-system.min.css">
+<!-- SLDS Mobile Ready layer: larger touch targets, applies only on touch screens -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@salesforce-ux/design-system@2.264.3/assets/styles/salesforce-lightning-design-system_touch.min.css">
+<script>try{if(localStorage.getItem("ym-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<style>
+:root{color-scheme:light;--photo:url(data:image/jpeg;base64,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)}
+.photo{display:block;width:100%;height:100%;border-radius:50%;background:var(--photo) center/cover}
+.hero-ph{width:76px!important;height:76px!important;box-shadow:0 0 0 3px var(--slds-g-color-neutral-base-100,#fff),0 2px 6px rgba(0,0,0,.2)}
+@media(max-width:640px){.hero-ph{width:60px!important;height:60px!important}}
+html.dark{color-scheme:dark;background:#121417;--slds-g-color-neutral-base-100:#1e2125;--slds-g-color-neutral-base-95:#25292e;--slds-g-color-neutral-base-90:#2e3338;--slds-g-color-neutral-base-80:#3b4046;--slds-g-color-neutral-base-70:#4a5057;--slds-g-color-neutral-base-60:#8b9198;--slds-g-color-neutral-base-50:#a2a8ae;--slds-g-color-neutral-base-30:#c5c9ce;--slds-g-color-neutral-base-10:#eceef1;--slds-g-color-border-base-1:#3b4046;--slds-g-color-border-base-4:#5a6067;--slds-g-color-brand-base-50:#4ba3f5;--slds-g-color-brand-base-40:#4ba3f5;--slds-g-color-brand-base-20:#9fcbf7;--slds-g-color-brand-base-10:#cfe5fb}
+html.dark body{color:#eceef1}
+html.dark .slds-button_brand,html.dark .slds-path__item.slds-is-current .slds-path__title,html.dark .slds-path__item.slds-is-current .slds-path__link{color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{overflow-x:clip;padding-bottom:2.5rem}
+*{min-width:0}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="s-contact" viewBox="0 0 1000 1000"><path d="M740 290H260c-33 0-60 27-60 60v290c0 33 27 60 60 60h480c33 0 60-27 60-60V350c0-33-27-60-60-60M486 630H314c-19 0-34-21-34-41 1-30 32-48 65-63 23-10 26-19 26-29s-6-19-14-26a68 68 0 0 1-21-50c0-38 23-70 63-70s63 32 63 70c0 20-7 38-21 50-8 7-14 16-14 26s3 19 26 28c33 14 64 34 65 64 2 20-13 41-32 41m234-70c0 11-9 20-20 20h-90c-11 0-20-9-20-20v-30c0-11 9-20 20-20h90c11 0 20 9 20 20zm0-110c0 11-9 20-20 20H550c-11 0-20-9-20-20v-30c0-11 9-20 20-20h150c11 0 20 9 20 20z"/></symbol><symbol id="s-user" viewBox="0 0 1000 1000"><path d="M800 712v28c0 33-27 60-60 60H260c-33 0-60-27-60-60v-28c0-73 85-117 165-152l8-4c6-3 13-3 19 1a196 196 0 0 0 216 1c6-4 13-4 19-1l8 4c80 34 165 78 165 151"/><ellipse cx="500" cy="365" rx="149" ry="165"/></symbol><symbol id="s-article" viewBox="0 0 100 100"><path d="M32 59h13a2 2 0 0 0 2-2V27c0-2.2-2-4-4-4H32.3C31 23 30 24 30 25.3V57c0 1.1.9 2 2 2m44-30v32a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4V29a6 6 0 0 0-6 6v30a6 6 0 0 0 6 6h19c1.1 0 2 .9 2 2s.9 2 2 2h6c1.1 0 2-.9 2-2s.9-2 2-2h19a6 6 0 0 0 6-6V35a6 6 0 0 0-6-6M55 59h12.7c1.3 0 2.3-1 2.3-2.3V25a2 2 0 0 0-2-2H57c-2 0-4 1.8-4 4v30c0 1.1.9 2 2 2"/></symbol><symbol id="s-flow" viewBox="0 0 1000 1000"><path d="M799 307c-26-51-92-146-215-90l-119 55-110 48c-31 15-99-6-137-20-11-4-21 8-16 19 26 51 92 146 215 90 76-35 229-101 229-101 31-15 99 6 137 20 11 2 21-9 16-21M535 468c-14 8-69 33-69 33l-55 24c-27 15-86-5-121-19-10-5-19 8-14 18 22 50 81 140 189 85 67-34 124-56 124-56 27-15 86 5 121 19 10 4 19-8 14-19-23-50-82-140-189-85m-40 221-30 18c-21 13-65-4-91-17-7-4-14 8-10 18 16 45 60 126 141 76l30-18c22-11 65 4 91 16 7 4 14-8 10-18-16-44-57-121-141-75"/></symbol><symbol id="s-work_order" viewBox="0 0 1000 1000"><path d="M652 522a97 97 0 0 0-52 53c-3 7-8 8-8 8H412c-3 0-6-4-8-7-15-35-50-61-90-61-37 0-69 20-86 50-2 4-8 5-12 2-10-9-16-22-16-36 0 0-6-116 33-176 7-10 12-14 21-14h380c4 0 8 0 12 3 0 0 42 64 48 70 5 5 10 9 23 12l81 28c4 2 3 7 3 11v65c0 14-4 27-14 36-4 3-9 2-11-2a97 97 0 0 0-124-42"/><circle cx="690" cy="611" r="49"/><circle cx="315" cy="611" r="49"/></symbol><symbol id="s-metrics" viewBox="0 0 1000 1000"><path d="M720 220H280c-33 0-60 27-60 60v440c0 33 27 60 60 60h440c33 0 60-27 60-60V280c0-33-27-60-60-60M380 660c0 11-9 20-20 20h-20c-11 0-20-9-20-20V550c0-11 9-20 20-20h20c11 0 20 9 20 20zm100 0c0 11-9 20-20 20h-20c-11 0-20-9-20-20V400c0-11 9-20 20-20h20c11 0 20 9 20 20zm100 0c0 11-9 20-20 20h-20c-11 0-20-9-20-20V340c0-11 9-20 20-20h20c11 0 20 9 20 20zm100 0c0 11-9 20-20 20h-20c-11 0-20-9-20-20V470c0-11 9-20 20-20h20c11 0 20 9 20 20z"/></symbol><symbol id="s-reward" viewBox="0 0 1000 1000"><path d="M467 634 350 800l-30-80h-80l102-139c20 12 41 14 56 17l14 2 10 8c12 8 27 20 45 26m191-53c-20 12-41 14-56 17l-15 2-10 8c-11 8-25 20-44 26l117 166 30-80h80zM500 320c-39 0-70 31-70 70s31 70 70 70 70-31 70-70-31-70-70-70m190 70c0 24-26 43-35 64-9 22-4 54-21 70-16 16-48 12-70 21-21 9-40 35-64 35s-43-26-64-35c-22-9-54-4-70-21-16-16-12-48-21-70-9-21-35-40-35-64s26-43 35-64c9-22 4-54 21-70 16-16 48-12 70-21 21-9 40-35 64-35s43 26 64 35c22 9 54 4 70 21 16 16 12 48 21 70 9 21 35 40 35 64m-60 0a130 130 0 1 0-260 0 130 130 0 1 0 260 0"/></symbol><symbol id="s-skill" viewBox="0 0 1000 1000"><path d="M438 468a54 54 0 1 1 55-54 54 54 0 0 1-55 54m335 89-72-108v-9a240 240 0 0 0-239-240 220 220 0 0 0-57 7 239 239 0 0 0-182 233 219 219 0 0 0 36 127c42 60 70 108 53 173a46 46 0 0 0 9 42 44 44 0 0 0 36 18h196a47 47 0 0 0 47-38 50 50 0 0 0 2-12 24 24 0 0 1 24-20h14a47 47 0 0 0 47-34 413 413 0 0 0 15-96h51a28 28 0 0 0 22-16 29 29 0 0 0-2-27m-198-84-10 16a22 22 0 0 1-18 9 24 24 0 0 1-7-1l-26-10a116 116 0 0 1-39 22l-5 29a20 20 0 0 1-20 16h-20a20 20 0 0 1-20-16l-5-29a100 100 0 0 1-36-20l-29 10a24 24 0 0 1-7 1 21 21 0 0 1-17-10l-10-16a19 19 0 0 1 4-25l24-19a101 101 0 0 1-3-21 94 94 0 0 1 3-20l-23-20a19 19 0 0 1-5-25l10-17a20 20 0 0 1 18-10 24 24 0 0 1 7 2l28 10a115 115 0 0 1 37-21l4-28a19 19 0 0 1 20-16h20a19 19 0 0 1 20 15l5 28a113 113 0 0 1 37 21l28-10a24 24 0 0 1 7-2 21 21 0 0 1 18 10l10 16a20 20 0 0 1-5 26l-23 19a96 96 0 0 1 2 21 94 94 0 0 1-2 20l23 19a20 20 0 0 1 5 26"/></symbol><symbol id="s-education" viewBox="0 0 1000 1000"><path d="M499 511c-15 1-29-5-44-10l-236-79-13-7c-5-4-5-9 0-13 4-3 9-6 14-7l252-76c19-6 38-6 58 0l250 75 15 7c6 4 6 10 0 14l-12 6-251 83c-11 5-21 7-33 7m-166 4c-12-3-15 5-15 11v95c0 11 4 18 11 25l9 7c20 14 43 23 67 29a363 363 0 0 0 234-16c13-6 25-13 34-23 6-6 9-12 8-21l1-92c0-17-12-15-17-14l-133 44c-22 7-43 7-65 0zm416-29c-4 1-5 3-5 7v84l-2 9-18 45c-5 14-2 28 8 39l11 10c4 3 10 5 15 6 9 1 16-4 22-9l9-9c7-9 9-22 6-34-4-17-11-32-19-47-2-3-3-7-3-10v-92c0-6-5-5-7-4z"/></symbol><symbol id="u-search" viewBox="0 0 520 520"><path d="M496 453 362 320a189 189 0 1 0-340-92 190 190 0 0 0 298 135l133 133a14 14 0 0 0 21 0l21-21a17 17 0 0 0 1-22M210 338a129 129 0 1 1 130-130 129 129 0 0 1-130 130"/></symbol><symbol id="u-switch" viewBox="0 0 520 520"><path d="M476 178 271 385c-6 6-16 6-22 0L44 178c-6-6-6-16 0-22l22-22c6-6 16-6 22 0l161 163c6 6 16 6 22 0l161-163c6-6 16-6 22 0l22 22c5 7 5 16 0 22"/></symbol><symbol id="u-check" viewBox="0 0 520 520"><path d="M191 425 26 259c-6-6-6-16 0-22l22-22c6-6 16-6 22 0l124 125a10 10 0 0 0 15 0L452 95c6-6 16-6 22 0l22 22c6 6 6 16 0 22L213 425c-6 7-16 7-22 0"/></symbol><symbol id="u-success" viewBox="0 0 520 520"><path d="M260 20a240 240 0 1 0 0 480 240 240 0 1 0 0-480m134 180L241 355c-6 6-16 6-22 0l-84-85c-6-6-6-16 0-22l22-22c6-6 16-6 22 0l44 45a10 10 0 0 0 15 0l112-116c6-6 16-6 22 0l22 22c7 6 7 16 0 23"/></symbol><symbol id="u-world" viewBox="0 0 520 520"><path d="M260 20a240 240 0 1 0 0 480 240 240 0 1 0 0-480m20 51h-2zm-20 379A190 190 0 0 1 70 260c0-10 1-21 3-30 13 2 29 7 37 15 17 18 36 39 54 43l-4 4c-2 3-4 9-4 19 0 47 44 19 44 66s53 66 53 28 35-56 35-85-27-28-44-38c-18-9-27-24-61-19-18-17-28-31-20-47 9-17 46-20 46-46s-25-31-43-31c-8 0-25-6-39-13 17-17 38-31 60-41 16 7 43 18 66 18 27 0 41-19 37-31 45 7 85 30 114 62-15 9-35 19-70 19-46 0-46 47-19 56 28 9 56-18 65 0s-65 18-46 64 37-1 56 45 56-7 28-43c-12-16-9-65 19-65h9c4 16 7 33 7 50-3 105-88 190-193 190"/></symbol><symbol id="u-location" viewBox="0 0 520 520"><path d="M488 95 344 23c-7-3-15-3-21 0L190 90 56 23c-8-4-18-4-25 1-7 4-11 12-11 20v360c0 9 5 17 13 21l144 72c7 3 15 3 21 0l134-67 133 67c3 2 7 3 11 3s9-1 13-4c7-4 11-12 11-20V116c0-9-4-17-12-21m-38 46v190c0 11-10 19-20 15-37-14-7-76-34-110-25-31-57 1-88-48-29-47 10-81 46-99 5-2 10-2 14 0l74 37c6 3 8 9 8 15M249 419c-6 3-13 2-18-2-10-9-18-23-18-37 0-24-40-16-40-64 0-39-46-49-85-45-10 1-17-6-17-16V109c0-12 12-20 22-14l86 43 2 1 3 2c36 21 29 38 14 64-17 29-24 0-48-8s-48 8-40 24 32 0 48 16 16 40 64 24 56-8 72 8a50 50 0 0 1 0 72c-14 14-20 44-26 64-1 4-4 8-8 10z"/></symbol></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:100}
+.top .slds-global-header_container{position:static}
+.logo{width:46px;height:32px;display:block}
+.slds-global-header .slds-global-header__item_search{flex:1 1 0;max-width:440px;min-width:0;width:auto;padding:0 .5rem}
+.slds-global-header .slds-global-header__item{padding:0 .5rem}
+.slds-checkbox_toggle .slds-checkbox_faux_container .slds-checkbox_on,.slds-checkbox_toggle .slds-checkbox_faux_container .slds-checkbox_off{display:none!important}
+.slds-checkbox_toggle .slds-form-element__label{white-space:nowrap}
+.slds-context-bar__secondary{overflow-x:auto}
+html.dark .slds-global-header{background:#1e2125;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+html.dark .slds-context-bar{background:#1e2125;color:#eceef1}
+html.dark .slds-input{background:#25292e;color:#eceef1;border-color:#4a5057}
+
+</style>
+<div class="top">
+  <header class="slds-global-header_container">
+    <div class="slds-global-header slds-grid slds-grid_align-spread slds-p-horizontal_medium">
+      <div class="slds-global-header__item">
+        <svg class="logo" viewBox="0 0 46 32" role="img" aria-label="YM"><path fill="#0b5cab" d="M19 3.5A8 8 0 0 1 24.9 1c3.1 0 5.7 1.7 7.1 4.2a9.9 9.9 0 0 1 4-.8c5.5 0 9.9 4.4 9.9 9.9s-4.4 9.9-9.9 9.9l-1.9-.2a7.2 7.2 0 0 1-9.4 3 8.2 8.2 0 0 1-15.3-.4l-1.6.2C3.4 26.8 0 23.4 0 19.1c0-2.9 1.5-5.4 3.9-6.8A8.9 8.9 0 0 1 19 3.5z"/><text x="23" y="19.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Arial,sans-serif">YM</text></svg>
+      </div>
+      <div class="slds-global-header__item slds-global-header__item_search">
+        <div class="slds-form-element">
+          <label class="slds-assistive-text" for="q">Search projects and skills</label>
+          <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+            <svg class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default" aria-hidden="true"><use href="#u-search"></use></svg>
+            <input type="search" id="q" class="slds-input" placeholder="Search projects and skills…" style="font-size:16px">
+          </div>
+        </div>
+      </div>
+      <div class="slds-global-header__item">
+        <ul class="slds-global-actions">
+          <li class="slds-global-actions__item slds-m-right_small">
+            <div class="slds-form-element">
+              <label class="slds-checkbox_toggle slds-grid slds-grid_vertical-align-center">
+                <span class="slds-form-element__label slds-m-bottom_none slds-show_medium">Dark mode</span>
+                <input type="checkbox" id="dark" name="dark" aria-label="Dark mode">
+                <span class="slds-checkbox_faux_container"><span class="slds-checkbox_faux"></span><span class="slds-checkbox_on">On</span><span class="slds-checkbox_off">Off</span></span>
+              </label>
+            </div>
+          </li>
+          <li class="slds-global-actions__item">
+            <span class="slds-avatar slds-avatar_circle slds-avatar_medium" title="Guest user"><span class="slds-icon_container slds-icon-standard-user" style="width:100%;height:100%"><svg class="slds-icon" style="width:100%;height:100%" aria-hidden="true"><use href="#s-user"></use></svg><span class="slds-assistive-text">Guest user</span></span></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+  <div class="slds-context-bar">
+    <div class="slds-context-bar__primary">
+      <div class="slds-context-bar__item slds-no-hover">
+        <div class="slds-context-bar__icon-action">
+          <span class="slds-button slds-icon-waffle_container slds-context-bar__button" aria-hidden="true"><span class="slds-icon-waffle"><span class="slds-r1"></span><span class="slds-r2"></span><span class="slds-r3"></span><span class="slds-r4"></span><span class="slds-r5"></span><span class="slds-r6"></span><span class="slds-r7"></span><span class="slds-r8"></span><span class="slds-r9"></span></span></span>
+        </div>
+        <span class="slds-context-bar__label-action slds-context-bar__app-name slds-show_medium"><span class="slds-truncate">Yevhen Motalyhin</span></span>
+      </div>
+    </div>
+    <nav class="slds-context-bar__secondary" aria-label="Sections">
+      <ul class="slds-grid" id="tabs">
+        <li class="slds-context-bar__item slds-is-active"><a href="#home" class="slds-context-bar__label-action"><span class="slds-truncate">Home</span></a></li>
+        <li class="slds-context-bar__item"><a href="#ai" class="slds-context-bar__label-action"><span class="slds-truncate">AI workflow</span></a></li>
+        <li class="slds-context-bar__item"><a href="#projects" class="slds-context-bar__label-action"><span class="slds-truncate">Projects</span></a></li>
+        <li class="slds-context-bar__item"><a href="#certs" class="slds-context-bar__label-action"><span class="slds-truncate">Certifications</span></a></li>
+        <li class="slds-context-bar__item"><a href="#skills" class="slds-context-bar__label-action"><span class="slds-truncate">Skills</span></a></li>
+        <li class="slds-context-bar__item"><a href="#contact" class="slds-context-bar__label-action"><span class="slds-truncate">Contact</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<style>
+.band{background:linear-gradient(180deg,#0176d3 0,#1b96ff 120px,#eef4ff 300px);position:relative;overflow:hidden}
+html.dark .band{background:linear-gradient(180deg,#032d60 0,#0b3a66 120px,#121417 300px)}
+.band .clouds{position:absolute;left:0;top:0;width:100%;height:260px;pointer-events:none}
+.wrap{max-width:1240px;margin:0 auto;padding:1.25rem 1rem 0;position:relative}
+.rec-name{font-size:1.75rem;line-height:1.15;font-weight:700}
+.rec-tag{margin-top:.25rem;color:var(--slds-g-color-neutral-base-50,#747474)}
+.slds-page-header__detail-block{padding-right:2rem}
+.slds-page-header__detail-row{flex-wrap:wrap;row-gap:.75rem}
+.slds-path__title{white-space:nowrap}
+.slds-context-bar__secondary .slds-context-bar__item{flex:none}
+.slds-utility-bar__text{white-space:nowrap}
+.slds-utility-bar{overflow-x:auto;white-space:nowrap;padding-bottom:env(safe-area-inset-bottom,0px);height:auto;min-height:2.5rem}
+.slds-context-bar__secondary,.slds-utility-bar{-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.slds-context-bar__secondary::-webkit-scrollbar,.slds-utility-bar::-webkit-scrollbar{display:none}
+.slds-global-header,.slds-context-bar,.wrap{padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px))}
+body{-webkit-text-size-adjust:100%;padding-bottom:calc(2.75rem + env(safe-area-inset-bottom,0px))}
+img,svg{max-width:100%}
+@media(max-width:640px){
+.slds-page-header_record-home .slds-page-header__row{flex-wrap:wrap}
+.slds-page-header__col-title{flex:1 1 100%}
+.slds-page-header__col-actions{flex:1 1 100%;margin-top:.75rem;padding-left:0}
+.slds-page-header__col-actions .slds-page-header__controls{justify-content:flex-start}
+.slds-page-header__detail-row{display:grid!important;grid-template-columns:1fr 1fr;gap:.75rem}
+.slds-page-header__detail-block{padding:0!important;max-width:none!important}
+.rec-name{font-size:1.5rem}}
+</style>
+<div class="band" id="home">
+  <svg class="clouds" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g fill="#fff" opacity=".18"><path d="M90 110a40 40 0 0 1 72-20 50 50 0 0 1 90 18 34 34 0 0 1 8 66H80a32 32 0 0 1 10-64z"/><path d="M880 60a46 46 0 0 1 84-22 56 56 0 0 1 100 24 38 38 0 0 1 6 74H868a36 36 0 0 1 12-76z"/></g><g fill="#fff" opacity=".1"><path d="M520 30a30 30 0 0 1 55-14 38 38 0 0 1 68 14 26 26 0 0 1 4 50H512a24 24 0 0 1 8-50z"/></g></svg>
+  <div class="wrap">
+    <div class="slds-page-header slds-page-header_record-home">
+      <div class="slds-page-header__row">
+        <div class="slds-page-header__col-title">
+          <div class="slds-media">
+            <div class="slds-media__figure">
+              <span class="slds-avatar slds-avatar_circle hero-ph"><span class="photo" role="img" aria-label="Photo of Yevhen Motalyhin"></span></span>
+            </div>
+            <div class="slds-media__body">
+              <div class="slds-page-header__name">
+                <div class="slds-page-header__name-title">
+                  <h1><span>Contact</span><span class="rec-name slds-show">Yevhen Motalyhin</span></h1>
+                  <p class="rec-tag">Senior Salesforce Developer · Apex, LWC and integrations for enterprise orgs, with AI built into daily engineering</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slds-page-header__col-actions">
+          <div class="slds-page-header__controls">
+            <div class="slds-page-header__control">
+              <ul class="slds-button-group-list">
+                <li><a class="slds-button slds-button_brand" href="https://www.linkedin.com/in/yevhen-motalyhin-63872717b/">Connect on LinkedIn</a></li>
+                <li><button class="slds-button slds-button_neutral" id="copyMail" type="button">Copy email</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slds-page-header__row slds-page-header__row_gutters">
+        <div class="slds-page-header__col-details">
+          <ul class="slds-page-header__detail-row">
+            <li class="slds-page-header__detail-block"><div class="slds-text-title slds-truncate">Experience</div><div>8+ years on Salesforce</div></li>
+            <li class="slds-page-header__detail-block"><div class="slds-text-title slds-truncate">Certifications</div><div>12 Salesforce credentials</div></li>
+            <li class="slds-page-header__detail-block"><div class="slds-text-title slds-truncate">Based in</div><div>Budapest, Hungary</div></li>
+            <li class="slds-page-header__detail-block"><div class="slds-text-title slds-truncate">Languages</div><div>English C1 · Ukrainian · Russian</div></li>
+            <li class="slds-page-header__detail-block"><div class="slds-text-title slds-truncate">Status</div><div><span class="slds-badge slds-theme_success">Open to opportunities</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <article class="slds-card">
+      <div class="slds-card__body slds-card__body_inner slds-p-top_small">
+        <div class="slds-path">
+          <div class="slds-grid slds-path__track">
+            <div class="slds-grid slds-path__scroller-container">
+              <div class="slds-path__scroller">
+                <div class="slds-path__scroller_inner">
+                  <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal" aria-label="Career path" id="path"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<style>
+.flow{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+.flow text{font:13px -apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--slds-g-color-neutral-base-10,#181818)}
+.flow .n{fill:var(--slds-g-color-neutral-base-100,#fff);stroke:var(--slds-g-color-border-base-1,#c9c9c9)}
+.flow .sub{fill:var(--slds-g-color-neutral-base-50,#747474);font-size:12px}
+.flow .ln{stroke:var(--slds-g-color-neutral-base-50,#747474);stroke-width:1.5;fill:none}
+.flow .lp{stroke:#dd7a01;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.kpi{font-size:1.75rem;font-weight:700;line-height:1.1;color:var(--slds-g-color-brand-base-20,#014486)}
+.about p{max-width:72ch}
+.slds-accordion__summary-content{white-space:normal}
+.metric{white-space:nowrap}
+.wrap>.slds-grid{margin-top:1rem}
+@media(max-width:1023px){.wrap>.slds-grid>.slds-col+.slds-col{margin-top:1rem}}
+.flow-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:767px){
+.flow{min-width:500px}
+.slds-accordion__summary{flex-wrap:wrap;row-gap:.25rem}
+.slds-accordion__summary .metric{margin-left:1.75rem}
+.kpi{font-size:1.5rem}}
+</style>
+<div class="wrap" style="padding-top:0">
+<div class="slds-grid slds-wrap slds-gutters_small">
+<div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12">
+
+  <article class="slds-card about">
+    <div class="slds-card__header slds-grid"><header class="slds-media slds-media_center slds-has-flexi-truncate"><div class="slds-media__figure"><span class="slds-icon_container slds-icon-standard-article"><svg class="slds-icon slds-icon_small" aria-hidden="true"><use href="#s-article"></use></svg></span></div><div class="slds-media__body"><h2 class="slds-card__header-title"><span>About</span></h2></div></header></div>
+    <div class="slds-card__body slds-card__body_inner slds-text-body_regular">
+      <p class="slds-m-bottom_small">Senior Salesforce Developer with 8+ years delivering enterprise solutions across Sales, Service and Experience Cloud. I build in Apex, LWC and Flow, ship 1GP/2GP managed packages, and design API integrations that hold up under real volume.</p>
+      <p>I set development standards, reduce technical debt in mature orgs and have taken a product through Salesforce Security Review on the first attempt. AI is part of how I work every day: Cursor and Claude connected to the org through MCP servers, guided by agent skills and rules I write myself, with every result reviewed before it reaches a pull request.</p>
+    </div>
+  </article>
+
+  <article class="slds-card">
+    <div class="slds-card__header slds-grid"><header class="slds-media slds-media_center slds-has-flexi-truncate"><div class="slds-media__figure"><span class="slds-icon_container slds-icon-standard-metrics"><svg class="slds-icon slds-icon_small" aria-hidden="true"><use href="#s-metrics"></use></svg></span></div><div class="slds-media__body"><h2 class="slds-card__header-title"><span>Key results</span></h2></div></header></div>
+    <div class="slds-card__body slds-card__body_inner">
+      <div class="slds-grid slds-wrap slds-gutters_x-small" id="kpis"></div>
+    </div>
+  </article>
+
+  <article class="slds-card" id="ai">
+    <div class="slds-card__header slds-grid"><header class="slds-media slds-media_center slds-has-flexi-truncate"><div class="slds-media__figure"><span class="slds-icon_container slds-icon-standard-flow"><svg class="slds-icon slds-icon_small" aria-hidden="true"><use href="#s-flow"></use></svg></span></div><div class="slds-media__body"><h2 class="slds-card__header-title"><span>AI-assisted development flow</span></h2></div></header></div>
+    <div class="slds-card__body slds-card__body_inner">
+      <div class="flow-wrap"><svg class="flow" viewBox="0 0 560 470" role="img" aria-label="Flow: task, Cursor and Claude with org context via MCP, agent skills and rules, generated code, human review gate, pull request; review corrections feed back into rules">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+        <path class="ln" d="M230 52V78" marker-end="url(#ar)"/><path class="ln" d="M230 132V158" marker-end="url(#ar)"/><path class="ln" d="M230 212V238" marker-end="url(#ar)"/><path class="ln" d="M230 292V312" marker-end="url(#ar)"/><path class="ln" d="M230 400V418" marker-end="url(#ar)"/>
+        <path class="lp" d="M300 356H470V185H392" marker-end="url(#ar)"/>
+        <text x="478" y="268" class="sub">review fix</text><text x="478" y="284" class="sub">becomes a</text><text x="478" y="300" class="sub">new rule</text>
+        <circle cx="230" cy="30" r="22" fill="#2e844a"/><path d="M223 20l14 10-14 10z" fill="#fff"/><text x="262" y="35">Task from backlog</text>
+        <rect class="n" x="100" y="80" width="290" height="52" rx="8"/><circle cx="126" cy="106" r="14" fill="#032d60"/><path d="M120 106h12M126 100v12" stroke="#fff" stroke-width="2"/><text x="150" y="102" font-weight="600">Cursor + Claude</text><text x="150" y="120" class="sub">Org context through MCP servers</text>
+        <rect class="n" x="100" y="160" width="290" height="52" rx="8"/><circle cx="126" cy="186" r="14" fill="#dd7a01"/><path d="M120 182h12M120 186h12M120 190h8" stroke="#fff" stroke-width="2"/><text x="150" y="182" font-weight="600">Agent skills and rules</text><text x="150" y="200" class="sub">FFLIB, ApexMocks, team standards</text>
+        <rect class="n" x="100" y="240" width="290" height="52" rx="8"/><circle cx="126" cy="266" r="14" fill="#032d60"/><path d="M121 262l-4 4 4 4M131 262l4 4-4 4" stroke="#fff" stroke-width="2" fill="none"/><text x="150" y="262" font-weight="600">Code, tests, docs</text><text x="150" y="280" class="sub">Implementation and service-class tests</text>
+        <path d="M230 314L300 356L230 398L160 356z" fill="#dd7a01"/><text x="230" y="352" text-anchor="middle" style="fill:#fff" font-weight="600">Human</text><text x="230" y="368" text-anchor="middle" style="fill:#fff" font-weight="600">review</text>
+        <text x="20" y="330" class="sub">Bulkified?</text><text x="20" y="346" class="sub">Real fields?</text><text x="20" y="362" class="sub">Secure patterns?</text><text x="20" y="378" class="sub">Tests that catch</text><text x="20" y="394" class="sub">regressions?</text>
+        <rect x="160" y="420" width="140" height="40" rx="20" fill="#ba0517"/><text x="230" y="445" text-anchor="middle" style="fill:#fff" font-weight="600">Pull request</text>
+      </svg></div>
+      <p class="slds-text-color_weak slds-m-top_small">Generated code is never deployed blindly. Every correction made in review is written back into the rules files, so the agent does not repeat the same mistake.</p>
+    </div>
+  </article>
+
+  <article class="slds-card" id="projects">
+    <div class="slds-card__header slds-grid"><header class="slds-media slds-media_center slds-has-flexi-truncate"><div class="slds-media__figure"><span class="slds-icon_container slds-icon-standard-work-order"><svg class="slds-icon slds-icon_small" aria-hidden="true"><use href="#s-work_order"></use></svg></span></div><div class="slds-media__body"><h2 class="slds-card__header-title"><span>Projects (<span id="pc">7</span>)</span></h2></div></header></div>
+    <div class="slds-card__body slds-card__body_inner">
+      <ul class="slds-accordion" id="plist"></ul>
+      <p class="slds-text-color_weak slds-p-vertical_small" id="pempty" hidden>No projects match this search.</p>
+    </div>
+  </article>
+
+</div>
+<div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+
+
+  <article class="slds-card" id="certs">
+    <div class="slds-card__header slds-grid"><header class="slds-media slds-media_center slds-has-flexi-truncate"><div class="slds-media__figure"><span class="slds-icon_container slds-icon-standard-reward"><svg class="slds-icon slds-icon_small" aria-hidden="true"><use href="#s-reward"></use></svg></span></div><div class="slds-media__body"><h2 class="slds-card__header-title"><span>Certifications (12)</span></h2></div></header></div>
+    <div class="slds-card__body slds-card__body_inner" id="clist"></div>
+  </article>
+
+  <article class="slds-card" id="skills">
+    <div class="slds-card__header slds-grid"><header class="slds-media slds-media_center slds-has-flexi-truncate"><div class="slds-media__figure"><span class="slds-icon_container slds-icon-standard-skill"><svg class="slds-icon slds-icon_small" aria-hidden="true"><use href="#s-skill"></use></svg></span></div><div class="slds-media__body"><h2 class="slds-card__header-title"><span>Skills</span></h2></div></header></div>
+    <div class="slds-card__body slds-card__body_inner" id="slist"></div>
+  </article>
+
+  <article class="slds-card">
+    <div class="slds-card__header slds-grid"><header class="slds-media slds-media_center slds-has-flexi-truncate"><div class="slds-media__figure"><span class="slds-icon_container slds-icon-standard-education"><svg class="slds-icon slds-icon_small" aria-hidden="true"><use href="#s-education"></use></svg></span></div><div class="slds-media__body"><h2 class="slds-card__header-title"><span>Education and research</span></h2></div></header></div>
+    <div class="slds-card__body slds-card__body_inner">
+      <p class="slds-text-heading_small">NTU "Kharkiv Polytechnic Institute"</p>
+      <p class="slds-text-color_weak slds-m-bottom_small">BSc Computer Science 2015–2019 · MSc Computer Science 2019–2021</p>
+      <p>Co-author of 3 peer-reviewed papers on cybersecurity systems, digital signal synthesis and learning analytics (2022–2023).</p>
+    </div>
+  </article>
+
+</div>
+</div>
+
+<style>
+.cta{background:#032d60;color:#fff;border-radius:.25rem;padding:clamp(1.25rem,4vw,2.25rem);margin-top:1rem;display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;justify-content:space-between}
+.cta h2{font-size:clamp(1.5rem,3.2vw,2rem);line-height:1.15;font-weight:700}
+.cta p{opacity:.9;max-width:60ch;margin-top:.375rem;font-size:.875rem}
+.cta .mail{font-weight:700;word-break:break-all;opacity:1}
+.cta .slds-button_neutral{background:#fff;color:#014486;border-color:#fff}
+.foot{padding:1.25rem 0;font-size:.75rem}
+</style>
+<section class="cta" id="contact">
+  <div>
+    <h2>Let's talk about your Salesforce team</h2>
+    <p>Open to senior developer and technical lead roles, permanent first, with relocation to the US, Canada or Europe, or remote. Recruiters welcome.</p>
+    <p class="mail">yevhenmotalyhin.tech@gmail.com</p>
+  </div>
+  <ul class="slds-button-group-list">
+    <li><a class="slds-button slds-button_neutral" href="https://www.linkedin.com/in/yevhen-motalyhin-63872717b/">LinkedIn profile</a></li>
+    <li><a class="slds-button slds-button_neutral" href="mailto:yevhenmotalyhin.tech@gmail.com">Send email</a></li>
+  </ul>
+</section>
+<p class="foot slds-text-color_weak">© 2026 Yevhen Motalyhin · Built with the Salesforce Lightning Design System. Client names are under NDA.</p>
+</div>
+
+<footer class="slds-utility-bar_container" aria-label="Utility bar">
+  <ul class="slds-utility-bar">
+    <li class="slds-utility-bar__item"><span class="slds-button slds-utility-bar__action"><svg class="slds-button__icon slds-button__icon_left" style="fill:#2e844a" aria-hidden="true"><use href="#u-success"></use></svg><span class="slds-utility-bar__text">Open to work</span></span></li>
+    <li class="slds-utility-bar__item"><span class="slds-button slds-utility-bar__action"><svg class="slds-button__icon slds-button__icon_left" aria-hidden="true"><use href="#u-world"></use></svg><span class="slds-utility-bar__text">Relocation: US · Canada · EU</span></span></li>
+    <li class="slds-utility-bar__item slds-show_medium"><span class="slds-button slds-utility-bar__action"><svg class="slds-button__icon slds-button__icon_left" aria-hidden="true"><use href="#u-location"></use></svg><span class="slds-utility-bar__text">Budapest, CET</span></span></li>
+  </ul>
+</footer>
+
+<div class="slds-notify_container" id="toast" hidden>
+  <div class="slds-notify slds-notify_toast slds-theme_success" role="status">
+    <span class="slds-icon_container slds-icon-utility-success slds-m-right_small"><svg class="slds-icon slds-icon_small" aria-hidden="true"><use href="#u-success"></use></svg></span>
+    <div class="slds-notify__content"><h2 class="slds-text-heading_small" id="toastText">Email copied</h2></div>
+  </div>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ico=(id,cls)=>`<svg class="${cls}" aria-hidden="true"><use href="#${id}"></use></svg>`;
+
+const path=[["2015","BSc Computer Science"],["2018","Salesforce Developer"],["2021","MSc Computer Science"],["Senior","AppExchange, CI/CD, mentoring"],["Now","AI-assisted engineering"]];
+document.getElementById("path").innerHTML=path.map(([y,t],i)=>{const cur=i===path.length-1;return `<li class="slds-path__item ${cur?"slds-is-current slds-is-active":"slds-is-complete"}" role="presentation"><a aria-selected="${cur}" class="slds-path__link" href="#home" role="option" tabindex="${cur?0:-1}" title="${esc(t)}"><span class="slds-path__stage">${ico("u-check","slds-icon slds-icon_x-small")}<span class="slds-assistive-text">${cur?"Current stage":"Stage complete"}</span></span><span class="slds-path__title">${esc(y)} · ${esc(t)}</span></a></li>`}).join("");
+
+const projects=[
+ {t:"AI-assisted Salesforce engineering",d:"Enterprise SaaS",r:"Designed the workflow, skills and review process",m:"Review-ready tests",s:"A complex Salesforce system needed the speed of AI tools without losing control of code quality, test value or release documentation.",x:["Connected Cursor and Claude to Salesforce through MCP servers, so agents work with real org context","Wrote Markdown agent skills and rules with FFLIB ApexMocks practices for tests with meaningful assertions","Feedback loop: each review correction is written back into the rules files","Refactored a bloated selector layer into a single source of truth","Agent skill that generates release fix descriptions with metadata, org and change tables","Human review gate against known AI failure points before any pull request"],o:"AI became part of daily delivery, with consistent, review-ready test output and code quality under developer control. Author of an internal guide to Claude for the team.",k:["Claude","Cursor","MCP","FFLIB","ApexMocks","Agentforce"]},
+ {t:"AppExchange managed package",d:"Legal tech",r:"Primary senior developer and technical owner",m:"17 enterprise clients",s:"A secure, scalable commercial integration product on AppExchange for sensitive legal workflows.",x:["1GP managed package on the FFLIB Enterprise Application Architecture","Bi-directional integrations with JWT authentication and REST APIs","LWC with Apex Continuation for long-running callouts","Event-driven sync with Platform Events and Metadata API for configurable field mapping","Setup wizards in LWC and SLDS for customer onboarding"],o:"Passed Security Review on the first attempt, onboarded 17 enterprise clients and contributed to +14% revenue growth.",k:["1GP","FFLIB","JWT","REST","Platform Events","Metadata API","LWC"]},
+ {t:"Enterprise org architecture and CI/CD",d:"Insurance",r:"Senior contributor, code quality gatekeeper, mentor to 3–4 developers",m:"+23% sprint velocity",s:"A high-volume insurance org with technical debt, slow deployments and untrusted managed package dependencies.",x:["Backend automation combining Flow Builder and Apex triggers on enterprise patterns","Branch-based CI/CD with Gearset, SFDX CLI and Bitbucket, with pre-deployment validation and static analysis","Audits of third-party managed packages to define safe extension points"],o:"Sprint velocity up 23%, fewer deployment errors and 90%+ coverage on critical business logic.",k:["Gearset","SFDX","Bitbucket","Flow","Apex triggers"]},
+ {t:"Org edition downgrade and data engineering",d:"Enterprise",r:"Led technical execution and migration strategy",m:"~50% cost saved",s:"Moving from Unlimited to Enterprise Edition to cut costs, with high-risk metadata and feature dependencies.",x:["Metadata analysis with SFDX/CLI to isolate and replace Unlimited-only features","Apex batch jobs for deduplication and cleansing of 20+ GB of historical data","Data and metadata migration with Gearset and Data Loader, keeping relationships intact"],o:"Downgrade completed with zero business disruption and zero critical bugs, saving about 50% of annual subscription costs.",k:["SFDX","Batch Apex","Gearset","Data Loader"]},
+ {t:"E-commerce and lead capture integration",d:"Events and marketing",r:"Lead integration developer",m:"60% faster processing",s:"Manual event registration and siloed data caused drop-offs in paid sign-ups and slow lead conversion.",x:["Act-On, Zapier and Salesforce unified with a custom UTM tracking architecture","Public registration portal on Salesforce Sites with Visualforce and LWC","Stripe API for real-time payments, with Apex logic for conditional pricing and promo codes"],o:"Lead processing time cut by 60% and paid conversions up 24%.",k:["Stripe","Zapier","Act-On","Salesforce Sites","LWC"]},
+ {t:"Real-time analytics framework",d:"Internal analytics",r:"Senior UI and integration developer",m:"Zero extra storage",s:"Stakeholders needed real-time KPIs inside Salesforce without using platform data storage.",x:["Reusable charting framework in LWC with Chart.js v4","Secure REST connection to external data lakes with Named Credentials","Admin control panel to change charts and metrics without code"],o:"Real-time charts in utility bars and record pages with no added Salesforce storage.",k:["LWC","Chart.js","Named Credentials","REST"]},
+ {t:"Experience Cloud access model",d:"Customer portal",r:"Designed and built the security model",m:"Visibility gaps closed",s:"External users needed secure access with separate visibility, permissions and pages per group; the old setup risked overexposing records.",x:["Security architecture with profiles, permission sets, roles, sharing rules and sharing sets","Role-based page visibility and audience targeting","Audit of object, field and record-level access","Custom LWC widgets for permission-driven data"],o:"A secure, maintainable access model with less manual access management and controlled self-service for several external groups.",k:["Experience Cloud","Sharing Sets","Permission Sets","LWC"]}
+];
+const pl=document.getElementById("plist");
+pl.innerHTML=projects.map((p,i)=>`<li class="slds-accordion__list-item" data-i="${i}"><section class="slds-accordion__section"><div class="slds-accordion__summary"><h3 class="slds-accordion__summary-heading"><button class="slds-button slds-button_reset slds-accordion__summary-action" aria-controls="pc${i}" aria-expanded="false" type="button">${ico("u-switch","slds-accordion__summary-action-icon slds-button__icon slds-button__icon_left")}<span class="slds-accordion__summary-content">${esc(p.t)}</span></button></h3><span class="slds-badge slds-badge_lightest metric">${esc(p.m)}</span></div><div class="slds-accordion__content" id="pc${i}"><p class="slds-text-color_weak slds-m-bottom_small">${esc(p.d)} · ${esc(p.r)}</p><p class="slds-text-title_caps slds-m-bottom_xx-small">Situation</p><p class="slds-m-bottom_small">${esc(p.s)}</p><p class="slds-text-title_caps slds-m-bottom_xx-small">What I built</p><ul class="slds-list_dotted slds-m-bottom_small">${p.x.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="slds-text-title_caps slds-m-bottom_xx-small">Result</p><p class="slds-m-bottom_small">${esc(p.o)}</p><div>${p.k.map(k=>`<span class="slds-badge slds-m-bottom_xx-small">${esc(k)}</span>`).join("")}</div></div></section></li>`).join("");
+pl.addEventListener("click",e=>{const b=e.target.closest(".slds-accordion__summary-action");if(!b)return;const s=b.closest(".slds-accordion__section");const open=s.classList.toggle("slds-is-open");b.setAttribute("aria-expanded",open)});
+
+const kpis=[["17","enterprise clients onboarded to an AppExchange package"],["1st","attempt to pass Salesforce Security Review"],["~50%","annual subscription cost saved by an edition downgrade"],["+23%","sprint velocity after CI/CD pipelines"],["60%","less lead processing time with integrations"],["90%+","test coverage on critical business logic"]];
+document.getElementById("kpis").innerHTML=kpis.map(([n,t])=>`<div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-p-bottom_x-small"><div class="slds-box slds-box_small" style="height:100%"><div class="kpi">${esc(n)}</div><div class="slds-text-body_small slds-text-color_weak">${esc(t)}</div></div></div>`).join("");
+
+const certs=[["Architecture",["Application Architect","Data Architect","Sharing and Visibility Architect","Development Lifecycle and Deployment Architect","Identity and Access Management Architect"]],["Development",["Platform Developer II","Platform Developer I","JavaScript Developer I","Platform App Builder"]],["AI and administration",["Agentforce Specialist","Advanced Administrator","Administrator"]]];
+document.getElementById("clist").innerHTML=certs.map(([g,l],gi)=>`<p class="slds-text-title_caps slds-m-bottom_x-small${gi?" slds-m-top_medium":""}">${esc(g)}</p><ul class="slds-has-dividers_bottom-space">${l.map(c=>`<li class="slds-item slds-grid slds-grid_vertical-align-center"><span class="slds-icon_container slds-icon-utility-success slds-m-right_small">${ico("u-success","slds-icon slds-icon_x-small slds-icon-text-success")}</span><span>${esc(c)}</span></li>`).join("")}</ul>`).join("");
+
+const skills=[["Salesforce development",["Apex","Batch and Queueable","Triggers","LWC","Aura","Visualforce","SOQL/SOSL","FFLIB","ApexMocks"]],["Clouds",["Sales Cloud","Service Cloud","Experience Cloud","Field Service","Flow Builder","AppExchange"]],["Integrations",["REST/SOAP","Apex REST","Platform Events","Change Data Capture","Bulk API","Metadata API","OAuth 2.0","Named Credentials","Stripe","Zapier"]],["DevOps",["Git","SF CLI","Gearset","GitHub Actions","Copado","Bitbucket Pipelines"]],["AI tools",["Claude","Cursor","Salesforce MCP Server","Agent skills","Rules files"]],["Leadership",["Code reviews","Mentoring","Agile/Scrum","Estimation"]]];
+const sl=document.getElementById("slist");
+sl.innerHTML=skills.map(([g,l],gi)=>`<p class="slds-text-title_caps slds-m-bottom_x-small${gi?" slds-m-top_small":""}">${esc(g)}</p><div>${l.map(k=>`<span class="slds-badge slds-badge_lightest slds-m-bottom_xx-small">${esc(k)}</span>`).join("")}</div>`).join("");
+
+const q=document.getElementById("q"),pc=document.getElementById("pc"),pe=document.getElementById("pempty");
+q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();let n=0;
+ pl.querySelectorAll(".slds-accordion__list-item").forEach(li=>{const p=projects[li.dataset.i];const hit=!v||[p.t,p.d,p.r,p.s,p.o,p.m,...p.x,...p.k].join(" ").toLowerCase().includes(v);li.hidden=!hit;if(hit)n++;if(v&&hit){li.querySelector("section").classList.add("slds-is-open")}});
+ pc.textContent=n;pe.hidden=!!n;
+ sl.querySelectorAll(".slds-badge").forEach(s=>{const on=v&&s.textContent.toLowerCase().includes(v);s.classList.toggle("slds-badge_inverse",!!on);s.classList.toggle("slds-badge_lightest",!on)});
+});
+
+const dk=document.getElementById("dark");
+dk.checked=document.documentElement.classList.contains("dark");
+dk.addEventListener("change",()=>{document.documentElement.classList.toggle("dark",dk.checked);try{localStorage.setItem("ym-theme",dk.checked?"dark":"light")}catch(e){}});
+
+const toast=document.getElementById("toast"),tt=document.getElementById("toastText");let tm;
+document.getElementById("copyMail").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("yevhenmotalyhin.tech@gmail.com");tt.textContent="Email copied"}catch(e){tt.textContent="yevhenmotalyhin.tech@gmail.com"}toast.hidden=false;clearTimeout(tm);tm=setTimeout(()=>toast.hidden=true,2500)});
+
+const tabs=[...document.querySelectorAll("#tabs li")];
+const secs=tabs.map(li=>document.querySelector(li.querySelector("a").getAttribute("href")));
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);tabs.forEach((li,j)=>li.classList.toggle("slds-is-active",i===j))}})},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(s=>s&&spy.observe(s));
+}
+</script>
+</body>
+</html>
