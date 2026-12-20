@@ -116,8 +116,20 @@ html.dark .band{background:linear-gradient(180deg,#032d60 0,#0b3a66 120px,#12141
 body{-webkit-text-size-adjust:100%;padding-bottom:calc(2.75rem + env(safe-area-inset-bottom,0px))}
 img,svg{max-width:100%}
 .show-sm{display:none}
+.path-list{display:none;list-style:none;margin:.75rem 0 0;padding:0}
+.path-list li{display:flex;align-items:center;gap:.5rem;padding:.3rem 0;border-top:1px solid var(--slds-g-color-border-base-1,#e5e5e5)}
+.path-list li:first-child{border-top:0}
+.path-list b{min-width:3.5rem}
+.path-list .dot{flex:none;width:1.125rem;height:1.125rem;border-radius:50%;background:#2e844a;display:grid;place-items:center}
+.path-list .dot .slds-icon{fill:#fff;width:.625rem;height:.625rem}
+.path-list li.cur .dot{background:#014486}
+.path-list li.cur{font-weight:700;color:var(--slds-g-color-brand-base-20,#014486)}
+html.dark .path-list li.cur{color:#9fcbf7}
 @media(max-width:767px){
 .hide-sm{display:none!important}.show-sm{display:inline}
+.path-list{display:block}
+.slds-path__item{min-width:0!important;margin-left:.2rem!important;margin-right:.3rem!important}
+.slds-path__item.slds-is-current{flex:1.8!important}
 .slds-utility-bar{flex-wrap:wrap!important;justify-content:center;gap:0 .25rem;overflow:visible!important;white-space:normal;height:auto!important;min-height:0!important;padding:.25rem .5rem calc(.25rem + env(safe-area-inset-bottom,0px))!important}
 .slds-utility-bar__item{flex:none;margin:0!important}
 .slds-utility-bar__action{font-size:.8125rem!important;line-height:1.2!important;height:auto!important;min-height:2rem!important;padding:.25rem .5rem!important}
@@ -188,6 +200,7 @@ body{padding-bottom:calc(3rem + env(safe-area-inset-bottom,0px))}}
               </div>
             </div>
           </div>
+          <ul class="path-list" id="pathList" aria-hidden="true"></ul>
         </div>
       </div>
     </article>
@@ -379,7 +392,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const ico=(id,cls)=>`<svg class="${cls}" aria-hidden="true"><use href="#${id}"></use></svg>`;
 
 const path=[["2015","BSc Computer Science"],["2018","Salesforce Developer"],["2021","MSc Computer Science"],["Senior","AppExchange, CI/CD, mentoring"],["Now","AI-assisted engineering"]];
-document.getElementById("path").innerHTML=path.map(([y,t],i)=>{const cur=i===path.length-1;return `<li class="slds-path__item ${cur?"slds-is-current slds-is-active":"slds-is-complete"}" role="presentation"><a aria-selected="${cur}" class="slds-path__link" href="#home" role="option" tabindex="${cur?0:-1}" title="${esc(t)}"><span class="slds-path__stage">${ico("u-check","slds-icon slds-icon_x-small")}<span class="slds-assistive-text">${cur?"Current stage":"Stage complete"}</span></span><span class="slds-path__title">${esc(y)} · ${esc(t)}</span></a></li>`}).join("");
+document.getElementById("pathList").innerHTML=path.map(([y,tt],i)=>{const cur=i===path.length-1;return `<li class="${cur?"cur":""}"><span class="dot">${cur?"":ico("u-check","slds-icon slds-icon_xx-small")}</span><b>${esc(y)}</b><span>${esc(tt)}</span></li>`}).join("");
+document.getElementById("path").innerHTML=path.map(([y,t],i)=>{const cur=i===path.length-1;return `<li class="slds-path__item ${cur?"slds-is-current slds-is-active":"slds-is-complete"}" role="presentation"><a aria-selected="${cur}" class="slds-path__link" href="#home" role="option" tabindex="${cur?0:-1}" title="${esc(t)}"><span class="slds-path__stage">${ico("u-check","slds-icon slds-icon_x-small")}<span class="slds-assistive-text">${cur?"Current stage":"Stage complete"}</span></span><span class="slds-path__title">${cur?`<span class="hide-sm">${esc(y)} · ${esc(t)}</span><span class="show-sm">${esc(y)}</span>`:`${esc(y)} · ${esc(t)}`}</span></a></li>`}).join("");
 
 const projects=[
  {t:"AI-assisted Salesforce engineering",d:"Enterprise SaaS",r:"Designed the workflow, skills and review process",m:"Review-ready tests",s:"A complex Salesforce system needed the speed of AI tools without losing control of code quality, test value or release documentation.",x:["Connected Cursor and Claude to Salesforce through MCP servers, so agents work with real org context","Wrote Markdown agent skills and rules with FFLIB ApexMocks practices for tests with meaningful assertions","Feedback loop: each review correction is written back into the rules files","Refactored a bloated selector layer into a single source of truth","Agent skill that generates release fix descriptions with metadata, org and change tables","Human review gate against known AI failure points before any pull request"],o:"AI became part of daily delivery, with consistent, review-ready test output and code quality under developer control. Author of an internal guide to Claude for the team.",k:["Claude","Cursor","MCP","FFLIB","ApexMocks","Agentforce"]},
