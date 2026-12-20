@@ -115,6 +115,14 @@ html.dark .band{background:linear-gradient(180deg,#032d60 0,#0b3a66 120px,#12141
 .slds-global-header,.slds-context-bar,.wrap{padding-left:max(1rem,env(safe-area-inset-left,0px));padding-right:max(1rem,env(safe-area-inset-right,0px))}
 body{-webkit-text-size-adjust:100%;padding-bottom:calc(2.75rem + env(safe-area-inset-bottom,0px))}
 img,svg{max-width:100%}
+.show-sm{display:none}
+@media(max-width:767px){
+.hide-sm{display:none!important}.show-sm{display:inline}
+.slds-utility-bar{flex-wrap:wrap!important;justify-content:center;gap:0 .25rem;overflow:visible!important;white-space:normal;height:auto!important;min-height:0!important;padding:.25rem .5rem calc(.25rem + env(safe-area-inset-bottom,0px))!important}
+.slds-utility-bar__item{flex:none;margin:0!important}
+.slds-utility-bar__action{font-size:.8125rem!important;line-height:1.2!important;height:auto!important;min-height:2rem!important;padding:.25rem .5rem!important}
+.slds-utility-bar__action .slds-button__icon{width:.875rem;height:.875rem}
+body{padding-bottom:calc(3rem + env(safe-area-inset-bottom,0px))}}
 @media(max-width:640px){
 .slds-page-header_record-home .slds-page-header__row{flex-wrap:wrap}
 .slds-page-header__col-title{flex:1 1 100%}
@@ -304,7 +312,7 @@ img,svg{max-width:100%}
 <footer class="slds-utility-bar_container" aria-label="Utility bar">
   <ul class="slds-utility-bar">
     <li class="slds-utility-bar__item"><span class="slds-button slds-utility-bar__action"><svg class="slds-button__icon slds-button__icon_left" style="fill:#2e844a" aria-hidden="true"><use href="#u-success"></use></svg><span class="slds-utility-bar__text">Open to work</span></span></li>
-    <li class="slds-utility-bar__item"><span class="slds-button slds-utility-bar__action"><svg class="slds-button__icon slds-button__icon_left" aria-hidden="true"><use href="#u-world"></use></svg><span class="slds-utility-bar__text">Relocation: US · Canada · EU</span></span></li>
+    <li class="slds-utility-bar__item"><span class="slds-button slds-utility-bar__action"><svg class="slds-button__icon slds-button__icon_left" aria-hidden="true"><use href="#u-world"></use></svg><span class="slds-utility-bar__text hide-sm">Relocation: US · Canada · EU</span><span class="slds-utility-bar__text show-sm">US · Canada · EU</span></span></li>
     <li class="slds-utility-bar__item slds-show_medium"><span class="slds-button slds-utility-bar__action"><svg class="slds-button__icon slds-button__icon_left" aria-hidden="true"><use href="#u-location"></use></svg><span class="slds-utility-bar__text">Budapest, CET</span></span></li>
   </ul>
 </footer>
